@@ -50,15 +50,22 @@ chmod +x install-linux.sh
 Edit `.env`:
 
 ```env
-POLARIS_PUSH_URL=https://polaris.mahaz.uk
+POLARIS_PUSH_URL=https://your-polaris-domain.com
 ZKTECO_PUSH_TOKEN=your-long-random-secret
-ZKTECO_DEVICE_NAME=HO
-ZKTECO_DEVICE_IP=192.168.1.201
+ZKTECO_DEVICE_NAME=your-device-name
+ZKTECO_DEVICE_IP=your-zkteco-local-ip
 ZKTECO_DEVICE_PORT=4370
 ZKTECO_BRIDGE_INTERVAL_SECONDS=60
 ```
 
 The token must be exactly the same token configured on the Polaris server.
+
+Replace:
+
+- `https://your-polaris-domain.com` with your Polaris domain name.
+- `your-device-name` with any readable name for the fingerprint device.
+- `your-zkteco-local-ip` with the local IP address of the fingerprint device.
+- `4370` with your ZKTeco port if it is different.
 
 ## Test Once
 

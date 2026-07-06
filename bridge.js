@@ -4,8 +4,8 @@ const ZKLib = require('zklib-js');
 
 const polarisUrl = String(process.env.POLARIS_PUSH_URL || '').replace(/\/+$/, '');
 const token = process.env.ZKTECO_PUSH_TOKEN || '';
-const deviceName = process.env.ZKTECO_DEVICE_NAME || 'HO';
-const deviceIp = process.env.ZKTECO_DEVICE_IP || '192.168.1.201';
+const deviceName = process.env.ZKTECO_DEVICE_NAME || '';
+const deviceIp = process.env.ZKTECO_DEVICE_IP || '';
 const devicePort = Number(process.env.ZKTECO_DEVICE_PORT || 4370);
 const intervalSeconds = Number(process.env.ZKTECO_BRIDGE_INTERVAL_SECONDS || 60);
 const connectTimeout = Number(process.env.ZKTECO_CONNECT_TIMEOUT_MS || 20000);
@@ -40,6 +40,8 @@ function buildUserIdMap(usersResult) {
 function assertConfig() {
   if (!polarisUrl) throw new Error('POLARIS_PUSH_URL is required.');
   if (!token || token.includes('replace-with')) throw new Error('ZKTECO_PUSH_TOKEN is required.');
+  if (!deviceName || deviceName.includes('your-device')) throw new Error('ZKTECO_DEVICE_NAME is required.');
+  if (!deviceIp || deviceIp.includes('your-zkteco')) throw new Error('ZKTECO_DEVICE_IP is required.');
 }
 
 async function pullDevice() {
