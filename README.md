@@ -17,24 +17,15 @@ ZKTeco device -> local bridge machine -> HTTPS -> Polaris cloud
 
 ## Polaris Server Setup
 
-On the Polaris cloud server, add a token to `/opt/Polaris-by-mahaz/.env`:
+In Polaris cloud, open the ZKTeco admin page and add the fingerprint device manually.
 
-```env
-ZKTECO_PUSH_TOKEN=your-long-random-secret
-```
+Required fields:
 
-Generate a token:
+- Device Name
+- Location
+- Secret
 
-```bash
-node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
-```
-
-Restart Polaris:
-
-```bash
-cd /opt/Polaris-by-mahaz
-npm run pm2:restart
-```
+Polaris can generate the secret for you. Copy that device secret into the bridge `.env`.
 
 ## Bridge Setup
 
@@ -51,19 +42,20 @@ Edit `.env`:
 
 ```env
 POLARIS_PUSH_URL=https://your-polaris-domain.com
-ZKTECO_PUSH_TOKEN=your-long-random-secret
+ZKTECO_PUSH_TOKEN=the-device-secret-copied-from-polaris
 ZKTECO_DEVICE_NAME=your-device-name
 ZKTECO_DEVICE_IP=your-zkteco-local-ip
 ZKTECO_DEVICE_PORT=4370
 ZKTECO_BRIDGE_INTERVAL_SECONDS=60
 ```
 
-The token must be exactly the same token configured on the Polaris server.
+The token must be exactly the same as the secret configured for that device in Polaris.
+The device name must also match the Polaris device name exactly.
 
 Replace:
 
 - `https://your-polaris-domain.com` with your Polaris domain name.
-- `your-device-name` with any readable name for the fingerprint device.
+- `your-device-name` with the exact device name from Polaris.
 - `your-zkteco-local-ip` with the local IP address of the fingerprint device.
 - `4370` with your ZKTeco port if it is different.
 
